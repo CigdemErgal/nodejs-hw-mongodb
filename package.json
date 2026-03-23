@@ -1,0 +1,39 @@
+{
+  "name": "nodejs-hw-mongodb",
+  "version": "1.0.0",
+  "description": "Contacts API with Express and MongoDB",
+  "homepage": "https://github.com/CigdemErgal/nodejs-hw-mongodb#readme",
+  "bugs": {
+    "url": "https://github.com/CigdemErgal/nodejs-hw-mongodb/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CigdemErgal/nodejs-hw-mongodb.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "lint": "eslint .",
+    "seed": "node src/scripts/seedContacts.js"
+  },
+  "keywords": [],
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mongodb": "^7.1.0",
+    "mongoose": "^9.3.1",
+    "pino-http": "^11.0.0",
+    "pino-pretty": "^13.1.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "eslint": "^9.22.0",
+    "nodemon": "^3.1.10",
+    "prettier": "^3.5.3"
+  }
+}
