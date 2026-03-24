@@ -19,3 +19,4 @@ export const patchContact = (contactId, payload) => {
 export const deleteContact = (contactId) => {
   return ContactCollection.findByIdAndDelete(contactId);
 };
+
