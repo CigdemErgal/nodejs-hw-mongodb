@@ -4,8 +4,19 @@ import { createContact } from '../services/contacts.js';
 import { patchContact } from '../services/contacts.js';
 import { deleteContact } from '../services/contacts.js';
 
-export const getContactsController = async (_req, res) => {
-  const contacts = await getAllContacts();
+export const getContactsController = async (req, res) => {
+  const { page = 1, perPage = 10, sortBy, sortOrder = 'asc', type, isFavourite } = req.query;
+
+  const parsedPage = Number(page);
+  const parsedPerPage = Number(perPage);
+  const contacts = await getAllContacts(
+    parsedPage,
+    parsedPerPage,
+    sortBy,
+    sortOrder,
+    type,
+    isFavourite,
+  );
 
   res.status(200).json({
     status: 200,

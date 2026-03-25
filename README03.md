@@ -114,7 +114,7 @@ npm run dev
 Bu kisim mentor tesliminde doldurulmalidir:
 
 - GitHub branch linki: `https://github.com/CigdemErgal/nodejs-hw-mongodb/tree/hw3-crud`
-- Render deployment linki: `BURAYA_RENDER_HW3_CRUD_LINKI`
+- Render deployment linki: `https://nodejs-hw-mongodb-xrpo.onrender.com/`
 
 ## Not
 
