@@ -1,5 +1,4 @@
 import { model, Schema } from 'mongoose';
-import { createContactSchema } from '../schemas/contacts.js';
 const userSchema = new Schema(
   {
     name: {
