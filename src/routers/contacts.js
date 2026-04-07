@@ -9,11 +9,22 @@ import { isValidId } from '../middlewares/isValidId.js';
 import { validateBody } from '../middlewares/validateBody.js';
 import { updateContactSchema } from '../validation/contact.js';
 import { createContactSchema } from '../validation/contact.js';
+import { authenticate } from '../middlewares/authenticate.js';
 const router = Router();
-router.get('/', ctrlWrapper(getContactsController));
-router.get('/:contactId', isValidId, ctrlWrapper(getContactByIdController));
-router.post('/', validateBody(createContactSchema), ctrlWrapper(createContactController));
-router.patch('/:contactId', isValidId, validateBody(updateContactSchema), ctrlWrapper(patchContactController));
-router.delete('/:contactId', isValidId, ctrlWrapper(deleteContactController));
+router.get('/', authenticate, ctrlWrapper(getContactsController));
+router.get('/:contactId', authenticate, isValidId, ctrlWrapper(getContactByIdController));
+router.post(
+  '/',
+  authenticate,
+  validateBody(createContactSchema),
+  ctrlWrapper(createContactController),
+);
+router.patch(
+  '/:contactId',
+  authenticate,
+  isValidId,
+  validateBody(updateContactSchema),
+  ctrlWrapper(patchContactController),
+);
+router.delete('/:contactId', authenticate, isValidId, ctrlWrapper(deleteContactController));
 export default router;
-

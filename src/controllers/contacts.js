@@ -6,10 +6,12 @@ import { deleteContact } from '../services/contacts.js';
 
 export const getContactsController = async (req, res) => {
   const { page = 1, perPage = 10, sortBy, sortOrder = 'asc', type, isFavourite } = req.query;
+  const userId = req.user._id;
 
   const parsedPage = Number(page);
   const parsedPerPage = Number(perPage);
   const contacts = await getAllContacts(
+    userId,
     parsedPage,
     parsedPerPage,
     sortBy,
@@ -27,7 +29,8 @@ export const getContactsController = async (req, res) => {
 
 export const getContactByIdController = async (req, res) => {
   const { contactId } = req.params;
-  const contact = await getContactById(contactId);
+  const userId = req.user._id;
+  const contact = await getContactById(contactId, userId);
 
   if (!contact) {
     throw createHttpError(404, `Contact not found`);
@@ -39,7 +42,8 @@ export const getContactByIdController = async (req, res) => {
   });
 };
 export const createContactController = async (req, res) => {
-  const contact = await createContact(req.body);
+  const userId = req.user._id;
+  const contact = await createContact({ ...req.body, userId });
   res.status(201).json({
     status: 201,
     message: 'Successfully created a contact!',
@@ -50,7 +54,8 @@ export const createContactController = async (req, res) => {
 
 export const patchContactController = async (req, res) => {
   const { contactId } = req.params;
-  const contact = await patchContact(contactId, req.body);
+  const userId = req.user._id;
+  const contact = await patchContact(contactId, userId, req.body);
 
   if (!contact) {
     throw createHttpError(404, `Contact not found`);
@@ -64,7 +69,8 @@ export const patchContactController = async (req, res) => {
 
 export const deleteContactController = async (req, res) => {
   const { contactId } = req.params;
-  const contact = await deleteContact(contactId);
+  const userId = req.user._id;
+  const contact = await deleteContact(contactId, userId);
 
   if (!contact) {
     throw createHttpError(404, `Contact not found`);

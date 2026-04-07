@@ -452,10 +452,7 @@ Dönen veri tipi de farklıdır.
 {
   "status": 200,
   "message": "Successfully found contacts!",
-  "data": [
-    {},
-    {}
-  ]
+  "data": [{}, {}]
 }
 ```
 
@@ -500,7 +497,7 @@ router.get('/:contactId', getContactByIdController);
 Bu yüzden değer şuradan alınır:
 
 ```js
-req.params.contactId
+req.params.contactId;
 ```
 
 ## 26. `req.params`, `req.query`, `req.body` farkı
@@ -520,7 +517,7 @@ URL yolunun içindeki zorunlu parametreleri taşır.
 Burada:
 
 ```js
-req.params.contactId === '123'
+req.params.contactId === '123';
 ```
 
 ### `req.query`
@@ -536,8 +533,8 @@ URL'deki ek seçenekleri taşır.
 Burada:
 
 ```js
-req.query.page
-req.query.limit
+req.query.page;
+req.query.limit;
 ```
 
 Query genelde şunlar için kullanılır:

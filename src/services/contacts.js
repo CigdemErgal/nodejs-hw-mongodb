@@ -1,6 +1,7 @@
 import { ContactCollection } from '../db/models/contact.js';
 
 export const getAllContacts = async (
+  userId,
   parsedPage,
   parsedPerPage,
   sortBy,
@@ -8,15 +9,14 @@ export const getAllContacts = async (
   type,
   isFavourite,
 ) => {
- 
-  const filter = {};
+  const filter = { userId };
   if (type) {
     filter.contactType = type;
   }
-  if (isFavourite) {
+  if (isFavourite !== undefined) {
     filter.isFavourite = isFavourite === 'true';
   }
-  
+
   const totalItems = await ContactCollection.countDocuments(filter);
   const totalPages = Math.ceil(totalItems / parsedPerPage);
   const hasPreviousPage = parsedPage > 1;
@@ -41,18 +41,18 @@ export const getAllContacts = async (
   };
 };
 
-export const getContactById = (contactId) => {
-  return ContactCollection.findById(contactId);
+export const getContactById = (contactId, userId) => {
+  return ContactCollection.findOne({ _id: contactId, userId });
 };
 
 export const createContact = (payload) => {
   return ContactCollection.create(payload);
 };
 
-export const patchContact = (contactId, payload) => {
-  return ContactCollection.findByIdAndUpdate(contactId, payload, { new: true });
+export const patchContact = (contactId, userId, payload) => {
+  return ContactCollection.findOneAndUpdate({ _id: contactId, userId }, payload, { new: true });
 };
 
-export const deleteContact = (contactId) => {
-  return ContactCollection.findByIdAndDelete(contactId);
+export const deleteContact = (contactId, userId) => {
+  return ContactCollection.findOneAndDelete({ _id: contactId, userId });
 };
