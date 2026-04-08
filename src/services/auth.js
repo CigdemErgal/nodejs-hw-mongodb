@@ -6,6 +6,9 @@ import bcrypt from 'bcrypt';
 import { UserCollection } from '../db/models/user.js';
 import { randomBytes } from 'crypto';
 import { SessionCollection } from '../db/models/session.js';
+import jwt from 'jsonwebtoken';
+import { env } from '../utils/env.js';
+import { sendMail } from '../utils/sendMail.js';
 
 export const registerUser = async (payload) => {
   const user = await UserCollection.findOne({ email: payload.email });
@@ -76,4 +79,42 @@ export const logoutUser = async ({ sessionId, refreshToken }) => {
     return;
   }
   await SessionCollection.deleteOne({ _id: session._id });
+};
+
+export const sendResetEmail = async ({ email }) => {
+  const user = await UserCollection.findOne({ email });
+  if (!user) {
+    throw createHttpError(404, 'User not found!');
+  }
+
+  const resetToken = jwt.sign({ email: user.email }, env('JWT_SECRET'), {
+    expiresIn: '5m',
+  });
+  const resetLink = `${env('APP_DOMAIN')}/reset-password?token=${resetToken}`;
+  try {
+    await sendMail({
+      to: user.email,
+      subject: 'Reset your password',
+      html: `<a href="${resetLink}">Reset password</a>`,
+    });
+  } catch {
+    throw createHttpError(500, 'Failed to send the email, please try again later.');
+  }
+};
+
+export const resetPassword = async ({ token, password }) => {
+  let payload;
+  try {
+    payload = jwt.verify(token, env('JWT_SECRET'));
+  } catch {
+    throw createHttpError(401, 'Token is expired or invalid.');
+  }
+  const user = await UserCollection.findOne({ email: payload.email });
+  if (!user) {
+    throw createHttpError(404, 'User not found!');
+  }
+  const hashedPassword = await bcrypt.hash(password, 10);
+  await UserCollection.findOneAndUpdate({ _id: user._id }, { password: hashedPassword });
+
+  await SessionCollection.deleteMany({ userId: user._id });
 };

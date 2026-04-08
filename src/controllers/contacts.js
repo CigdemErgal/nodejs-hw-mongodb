@@ -3,6 +3,7 @@ import createHttpError from 'http-errors';
 import { createContact } from '../services/contacts.js';
 import { patchContact } from '../services/contacts.js';
 import { deleteContact } from '../services/contacts.js';
+import { saveFileToCloudinary } from '../utils/saveFileToCloudinary.js';
 
 export const getContactsController = async (req, res) => {
   const { page = 1, perPage = 10, sortBy, sortOrder = 'asc', type, isFavourite } = req.query;
@@ -43,19 +44,32 @@ export const getContactByIdController = async (req, res) => {
 };
 export const createContactController = async (req, res) => {
   const userId = req.user._id;
-  const contact = await createContact({ ...req.body, userId });
+  const payload = { ...req.body, userId };
+  if (req.file) {
+    const photo = await saveFileToCloudinary(req.file);
+    payload.photo = photo;
+  }
+
+  const contact = await createContact(payload);
+
   res.status(201).json({
     status: 201,
     message: 'Successfully created a contact!',
     data: contact,
   });
-  return;
 };
 
 export const patchContactController = async (req, res) => {
   const { contactId } = req.params;
   const userId = req.user._id;
-  const contact = await patchContact(contactId, userId, req.body);
+  const payload = { ...req.body, userId };
+
+  if (req.file) {
+    const photo = await saveFileToCloudinary(req.file);
+    payload.photo = photo;
+  }
+
+  const contact = await patchContact(contactId, userId, payload);
 
   if (!contact) {
     throw createHttpError(404, `Contact not found`);
@@ -75,5 +89,9 @@ export const deleteContactController = async (req, res) => {
   if (!contact) {
     throw createHttpError(404, `Contact not found`);
   }
-  res.status(204).send();
+  res.status(200).json({
+    status: 200,
+    message: `Successfully patched a contact!`,
+    data: contact,
+  });
 };
