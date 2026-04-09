@@ -1,0 +1,19 @@
+tags:
+  - Contacts
+summary: Delete contact by id
+operationId: deleteContact
+description: Deletes a contact by its id for the authenticated user.
+security:
+  - bearerAuth: []
+parameters:
+  - in: path
+    name: contactId
+    required: true
+    description: Contact id
+    schema:
+      type: string
+responses:
+  '200':
+    description: Successfully deleted contact
+  '404':
+    description: Contact not found

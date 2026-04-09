@@ -1,3 +1,7 @@
+import swaggerUi from 'swagger-ui-express';
+import fs from 'node:fs';
+import path from 'node:path';
+
 import express from 'express';
 import cors from 'cors';
 import pinoHttp from 'pino-http';
@@ -30,6 +34,10 @@ export const setupServer = () => {
     });
   });
 
+  const swaggerPath = path.resolve('docs', 'swagger.json');
+  const swaggerDocument = JSON.parse(fs.readFileSync(swaggerPath, 'utf-8'));
+
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
   app.use('/contacts', contactsRouter);
   app.use('/auth', authRouter);
   app.use(notFoundHandler);

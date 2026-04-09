@@ -1,0 +1,45 @@
+tags:
+  - Contacts
+summary: Update contact by id
+operationId: patchContact
+description: Updates a contact by its id for the authenticated user.
+security:
+  - bearerAuth: []
+parameters:
+  - in: path
+    name: contactId
+    required: true
+    description: Contact id
+    schema:
+      type: string
+requestBody:
+  required: true
+  content:
+    multipart/form-data:
+      schema:
+        type: object
+        properties:
+          name:
+            type: string
+            example: John Doe
+          phoneNumber:
+            type: string
+            example: +1234567890
+          email:
+            type: string
+            example: john@example.com
+          isFavourite:
+            type: boolean
+            example: true
+          contactType:
+            type: string
+            enum: [work, home, personal]
+            example: work
+          photo:
+            type: string
+            format: binary
+responses:
+  '200':
+    description: Successfully updated contact
+  '404':
+    description: Contact not found
